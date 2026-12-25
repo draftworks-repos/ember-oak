@@ -1,0 +1,6 @@
+{
+  "name": "Ember & Oak Restaurant",
+  "description": "Wood-fire kitchen and tandoor dining house. Explore our seasonal menu, private dining spaces, gallery, and table reservations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

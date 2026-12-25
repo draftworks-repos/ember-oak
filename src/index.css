@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  /* Single source of truth for Ember & Oak palette */
+  --color-ivory: #FFF8E7;
+  --color-wheat: #F3E4BC;
+  --color-teal: #0E3B3F;
+  --color-teal-dark: #09282B;
+  --color-teal-soft: #175258;
+  --color-persimmon: #E2552C;
+  --color-persimmon-dark: #C3441F;
+  --color-marigold: #F5B82E;
+  --color-ink: #1C2B2C;
+  --color-veg: #1E6B38;
+  --color-leaf: #2E6B4F;
+  --color-leaf-dark: #1C4733;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-wordmark: "Alfa Slab One", Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-page: #FFF8E7;
+  --bg-alt: #F3E4BC;
+  --brand-teal: #0E3B3F;
+  --brand-teal-dark: #09282B;
+  --brand-persimmon: #E2552C;
+  --brand-persimmon-dark: #C3441F;
+  --brand-marigold: #F5B82E;
+  --text-body: #1C2B2C;
+  --brand-veg: #1E6B38;
+
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--bg-page);
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  position: relative;
+}
+
+/* Subtle paper grain across butter ivory canvas */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Condensed uppercase display heading */
+.heading-display {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.heading-hero {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.028em;
+  font-size: clamp(44px, 6.2vw, 96px);
+}
+
+.wordmark {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Pointer cursor and crisp focus rings on all interactive elements */
+a,
+button,
+[role="button"],
+select,
+input[type="checkbox"],
+input[type="radio"],
+input[type="date"],
+input[type="time"],
+summary {
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-persimmon);
+  outline-offset: 2px;
+}
+
+/* Slow teal ribbon marquee */
+@keyframes ember-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ember-marquee 34s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Slow rotation for the tandoor stamp */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stamp-spin {
+  animation: slow-spin 26s linear infinite;
+}
+
+/* Entrance reveal animation (fade + 16px rise, once) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hide scrollbars on horizontal carousels (keeps swipe + arrows working) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Custom scrollbar on desktop/pointer devices only (keeps normal native scrollbar on phones) */
+@media (min-width: 768px) and (pointer: fine) {
+  .custom-scroll::-webkit-scrollbar,
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .custom-scroll::-webkit-scrollbar-track,
+  html::-webkit-scrollbar-track,
+  body::-webkit-scrollbar-track {
+    background: var(--bg-alt);
+  }
+
+  .custom-scroll::-webkit-scrollbar-thumb,
+  html::-webkit-scrollbar-thumb,
+  body::-webkit-scrollbar-thumb {
+    background: var(--brand-teal);
+    border-radius: 9999px;
+    border: 2px solid var(--bg-alt);
+  }
+
+  .custom-scroll::-webkit-scrollbar-thumb:hover,
+  html::-webkit-scrollbar-thumb:hover,
+  body::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-persimmon);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html,
+    body,
+    .custom-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: var(--brand-teal) var(--bg-alt);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .marquee-track,
+  .stamp-spin {
+    animation: none;
+  }
+}
